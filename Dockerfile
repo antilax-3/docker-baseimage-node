@@ -65,7 +65,8 @@ esac
 # build comes from unofficial-builds, which names its tarballs with a -musl suffix. The two bases also package
 # things differently: alpine ships setcap in libcap and gnupg under that name, and needs gnu tar and xz to unpack
 # the tarball; wolfi ships setcap in libcap-utils, calls the gnupg package gpg and splits its keyserver client into
-# gnupg-dirmngr, and its busybox unpacks xz itself with no tar package to install.
+# gnupg-dirmngr, and its busybox unpacks xz itself with no tar package to install. The glibc build of node links
+# libatomic, which wolfi does not ship in its base.
 if ls /lib/ld-musl-* > /dev/null 2>&1; then
   NODE_RELEASE="https://unofficial-builds.nodejs.org/download/release/v${NODE_VERSION}"
   NODE_TARBALL="node-v${NODE_VERSION}-linux-${NODE_ARCH}-musl.tar.xz"
@@ -76,7 +77,7 @@ else
   NODE_RELEASE="https://nodejs.org/dist/v${NODE_VERSION}"
   NODE_TARBALL="node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz"
   NODE_SIGNED="true"
-  RUNTIME_PACKAGES="libcap-utils libstdc++"
+  RUNTIME_PACKAGES="libatomic libcap-utils libstdc++"
   BUILD_PACKAGES="curl gnupg-dirmngr gpg"
 fi
 
